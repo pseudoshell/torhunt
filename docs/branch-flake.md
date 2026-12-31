@@ -142,16 +142,43 @@ HTTP 401 and asks anonymous callers to sign in, so the source returns nothing
 for every user until it is given credentials or the API opens up again. The
 adapter is untouched.
 
+## 11. `fix: bundle ip-set and load-ip-set so installs stop aborting`
+
+npm applies `overrides` only for the project being installed into, never for a
+package being installed as a dependency, so the override above fixes this
+repository but not `npm i -g torhunt`. Bundling does reach users: `ip-set`
+2.2.0 and `load-ip-set` 3.0.2 are now direct dependencies and both are listed
+in `bundleDependencies`, so the tarball ships them pre-resolved and npm never
+runs ip-set 3.0.0's pnpm-only preinstall.
+
+Proven on Node 22.24.0 / npm 10.9.9 with a cold npm cache and a clean prefix:
+`npm i -g <tarball>` exits 0 with no npm errors, `command -v torhunt` resolves,
+`torhunt --version`, `--help` and `torhunt serve` all run, and webtorrent plus
+load-ip-set work inside the installed tree (IPv4 exact hit, CIDR hit, miss all
+correct).
+
+What bundling means:
+- The bundled versions are frozen at what ships in the tarball. npm does not
+  re-resolve them for consumers, so updating either means bumping it here and
+  republishing. They also bypass semver ranges entirely.
+- `ip-set` 2.2.0 is IPv4-only where 3.0.0 handles IPv6 blocklists; IPv6
+  entries load but never match. torhunt never sets webtorrent's `blocklist`
+  option, so this only affects direct webtorrent users.
+- The tarball grows from 55,833 bytes to about 1.77 MB (211 bundled files);
+  the installed size is unchanged at about 75 MB, dominated by
+  node-datachannel.
+- It sidesteps the cause rather than fixing it. If `ip-set` ever publishes a
+  3.x without the preinstall, bundling can go.
+
 ## Still open
 
 - Dependency advisories: 18 on the tree as it ships. See the recommendation
   section above for what a safe bump would clear and what needs a webtorrent
   major. Nothing applied.
-- The ip-set install abort needs a fix that survives publishing, which the
-  override does not. Options, none taken: get ip-set to publish without its
-  pnpm-only preinstall; depend on a fork or vendored load-ip-set pinned to
-  ip-set 2; move to webtorrent 1.x, whose load-ip-set already uses ip-set 2;
-  or bundle the dependency.
+- The ip-set install abort is fixed for users by bundling (section 11). The
+  override in section 9 is still useful for anyone installing this repository.
+  The longer-term fix is upstream: ip-set publishing a version without its
+  pnpm-only preinstall, or moving off webtorrent 2.x.
 - BitTorrented returns nothing until its API stops requiring sign-in.
 - Reaching users: the install fix and the link fix only reach them in a new npm
   release. Publishing is a separate decision.

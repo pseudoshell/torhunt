@@ -62,7 +62,9 @@
     "parse-torrent": "^11.0.21",
     "react": "^19.2.7",
     "uint8-util": "2.2.6",
-    "webtorrent": "^2.4.1"
+    "webtorrent": "^2.4.1",
+    "ip-set": "2.2.0",
+    "load-ip-set": "3.0.2"
   },
   "overrides": {
     "uint8-util": "2.2.6",
@@ -76,5 +78,9 @@
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "vitest": "^4.1.8"
-  }
+  },
+  "bundleDependencies": [
+    "ip-set",
+    "load-ip-set"
+  ]
 }
