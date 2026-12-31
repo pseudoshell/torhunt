@@ -76,3 +76,30 @@ npm run dev
 npm run build
 npx torhunt
 ```
+
+## WebRTC peers
+
+torhunt downloads over WebRTC when it can, and over TCP/uTP and DHT peers when
+it cannot. WebRTC needs the optional native module `node-datachannel`, which
+arrives as a prebuilt binary or is compiled during install.
+
+If that build fails - no compiler toolchain, or a package manager that blocks
+install scripts (npm 12 does by default) - torhunt still runs and reports
+WebRTC peers as unavailable. To enable them, install the build tools:
+
+```sh
+# Debian / Ubuntu
+sudo apt install cmake g++ libssl-dev
+# Fedora
+sudo dnf install cmake gcc-c++ openssl-devel libstdc++-static
+# macOS
+xcode-select --install
+# Windows: install CMake and the Visual Studio Build Tools
+```
+
+Then reinstall so the module can build:
+
+```sh
+npm install -g torhunt                                              # npm 11 and older
+npm install -g --allow-scripts=torhunt,node-datachannel torhunt     # npm 12
+```

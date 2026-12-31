@@ -36,7 +36,7 @@ try {
     });
     process.stderr.write(
       'torhunt: WebRTC peers unavailable (native module not installed); ' +
-        'TCP/UDP peers still work. https://github.com/pseudoshell/torhunt/issues/60\n'
+        'TCP/UDP peers still work. https://github.com/pseudoshell/torhunt#webrtc-peers\n'
     );
   } else {
     // Node 22.0 to 22.14 has no module.registerHooks, so the eager import
@@ -50,7 +50,7 @@ try {
         '  macOS:   xcode-select --install\n' +
         '  Windows: install CMake and Visual Studio Build Tools\n' +
         'On npm 12, also allow install scripts: npm approve-scripts\n\n' +
-        'https://github.com/pseudoshell/torhunt/issues/60\n\n'
+        'https://github.com/pseudoshell/torhunt#webrtc-peers\n\n'
     );
     process.exit(1);
   }

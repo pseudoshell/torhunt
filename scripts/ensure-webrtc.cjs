@@ -50,6 +50,6 @@ try {
   console.error('  macOS:   xcode-select --install');
   console.error('  Windows: install CMake and Visual Studio Build Tools');
   console.error('');
-  console.error('https://github.com/pseudoshell/torhunt/issues/60');
+  console.error('https://github.com/pseudoshell/torhunt#webrtc-peers');
 }
 process.exit(0);
