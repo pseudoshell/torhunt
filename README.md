@@ -42,6 +42,10 @@ torhunt queries a curated list of trusted sources by category:
 | TV | EZTV, The Pirate Bay, 1337x, BitTorrented |
 | Anime | Nyaa, SubsPlease |
 
+EZTV is browse-only: its API serves the latest releases and has no keyword
+search, so it contributes results when you browse (an empty query) and returns
+nothing for a typed one. The other TV sources carry search.
+
 Game downloads are restricted to FitGirl due to their verified repack safety track record. Movies, TV, and anime sources cover clean video and audio streams. If any source is offline, search continues smoothly while displaying a status indicator.
 
 ## Headless & server modes
