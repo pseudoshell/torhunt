@@ -2,7 +2,6 @@
   lib,
   stdenv,
   buildNpmPackage,
-  fetchFromGitHub,
   # dependencies
   nodejs_22,
   wl-clipboard,
@@ -48,13 +47,12 @@ in
 
 buildNpmPackage (finalAttrs: {
   pname = "torhunt";
-  version = "1.12.0";
-  src = fetchFromGitHub {
-    owner = "pseudoshell";
-    repo = "torhunt";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-VXfYzwjhSS+zZCnGoRUCVGgmuRaV5KeYASASM4E9Xj4=";
-  };
+  # Taken from package.json so the flake cannot drift from the package again.
+  version = (lib.importJSON ../package.json).version;
+  # Built from the checkout that supplies the flake. The old pin fetched tag
+  # v1.12.0 from GitHub and this repository has no tags at all, so the flake
+  # could not evaluate.
+  src = lib.cleanSource ../.;
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -110,7 +108,7 @@ buildNpmPackage (finalAttrs: {
   meta = {
     description = "Torhunt is a fast, distraction-free torrent search engine and downloader built for your terminal.";
     homepage = "https://github.com/pseudoshell/torhunt";
-    changelog = "https://github.com/pseudoshell/torhunt/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/pseudoshell/torhunt/releases";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ ghastrum ];
     mainProgram = "torhunt";
