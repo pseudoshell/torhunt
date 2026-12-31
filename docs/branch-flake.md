@@ -137,12 +137,13 @@ Nothing here is applied.
 Reverts the earlier removal. The source list does not change: BitTorrented
 stays in the registry and in the README exactly as on master.
 
-Known issue, documented rather than fixed: its search endpoint now answers
-HTTP 401 and asks anonymous callers to sign in, so the source returns nothing
-for every user until it is given credentials or the API opens up again. The
-adapter is untouched.
+Recorded, not acted on: its search endpoint answers HTTP 401 from this
+environment and asks anonymous callers to sign in, but it works from his own
+machine. That makes the 401 specific to a server or datacenter address, not a
+dead source, so the source must not be removed or changed on that evidence.
+The adapter is untouched.
 
-## 11. `fix: bundle ip-set and load-ip-set so installs stop aborting`
+## 12. `fix: bundle ip-set and load-ip-set so installs stop aborting`
 
 npm applies `overrides` only for the project being installed into, never for a
 package being installed as a dependency, so the override above fixes this
@@ -175,10 +176,11 @@ What bundling means:
 - Dependency advisories: 18 on the tree as it ships. See the recommendation
   section above for what a safe bump would clear and what needs a webtorrent
   major. Nothing applied.
-- The ip-set install abort is fixed for users by bundling (section 11). The
+- The ip-set install abort is fixed for users by bundling (section 12). The
   override in section 9 is still useful for anyone installing this repository.
   The longer-term fix is upstream: ip-set publishing a version without its
   pnpm-only preinstall, or moving off webtorrent 2.x.
-- BitTorrented returns nothing until its API stops requiring sign-in.
+- BitTorrented answers HTTP 401 from a datacenter address and works from a
+  normal connection, so nothing is changed on that evidence.
 - Reaching users: the install fix and the link fix only reach them in a new npm
   release. Publishing is a separate decision.
